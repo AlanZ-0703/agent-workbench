@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div>
+        <h1>Agent 工作台</h1>
+        <p>设备告警、客服工单和经营指标的可运行演示。</p>
+      </div>
+      <span class="environment">模拟数据</span>
+    </header>
+    <nav class="modes" aria-label="选择工作流程"></nav>
+    <main>
+      <section class="panel input-panel" aria-labelledby="mode-title">
+        <h2 id="mode-title"></h2>
+        <p id="mode-summary" class="secondary"></p>
+        <form id="query-form">
+          <label for="query">查询或工单内容</label>
+          <textarea id="query" rows="5" maxlength="400" required></textarea>
+          <div class="examples" id="examples" aria-label="示例"></div>
+          <div id="record-row">
+            <label for="record">模拟设备记录</label>
+            <select id="record"></select>
+          </div>
+          <label id="model-row" class="model-row" hidden><input type="checkbox" id="model"> 发送此输入至 OpenAI 进行工具选路</label>
+          <button id="run" class="primary" type="submit">运行</button>
+        </form>
+        <p id="error" class="error" role="alert"></p>
+      </section>
+      <section class="panel result-panel" aria-labelledby="result-heading" aria-live="polite">
+        <h2 id="result-heading">执行结果</h2>
+        <div id="result"><p class="secondary">选择示例并运行，查看结果、证据和执行记录。</p></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
